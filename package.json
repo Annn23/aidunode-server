@@ -1,0 +1,28 @@
+{
+  "name": "aidurino-server",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "npx prisma generate && node server.js",
+    "dev": "node server.js",
+    "build": "echo 'Build complete'",
+    "vercel-build": "npx prisma db push --accept-data-loss && npx prisma generate"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.5.0",
+    "@prisma/client": "^7.5.0",
+    "axios": "^1.19.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.3.1",
+    "express": "^4.22.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.3.2",
+    "nodemailer": "^8.0.4",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "prisma": "^7.5.0"
+  }
+}

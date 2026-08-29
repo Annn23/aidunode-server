@@ -1,0 +1,55 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                   Int              @id @default(autoincrement())
+  name                 String
+  email                String           @unique
+  password             String
+  resetToken           String?
+  resetTokenExpiration DateTime?
+  chatSessions         ChatSession[]
+  surveyResponses      SurveyResponse[]
+}
+
+model ChatSession {
+  id        Int           @id @default(autoincrement())
+  userId    Int
+  title     String        @default("Percakapan baru")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  user      User          @relation(fields: [userId], references: [id])
+  messages  ChatMessage[]
+}
+
+model ChatMessage {
+  id        Int         @id @default(autoincrement())
+  sessionId Int
+  role      String
+  content   String
+  createdAt DateTime    @default(now())
+  session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model SurveyResponse {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  profile   Json?
+  answers   Json
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+}

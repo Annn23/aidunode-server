@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "dwi",
+    "email": "aanteguh23@gmail.com",
+    "password": "$2b$10$WdWwG8ZtKjpC390XDqUz/OenHMxM9TCfivNX0a7AKCxnnYSAIgH96",
+    "createdAt": "2026-03-24T07:40:46.261Z"
+  },
+  {
+    "id": 2,
+    "name": "dwi",
+    "email": "aanteguh4@gmail.com",
+    "password": "$2b$10$wIpIVh4Qlv7EdbHLl/FGnePxgekHiCrxHrMMNte.lY29Nlbsowl0S",
+    "createdAt": "2026-03-27T04:21:20.305Z"
+  }
+]
