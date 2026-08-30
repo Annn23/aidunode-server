@@ -39,6 +39,8 @@ app.use(cors({
       callback(null, true);
     }
   },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
 }));
 app.use(express.json());
@@ -726,5 +728,17 @@ app.get("/api/admin/survey/export", verifyAdmin, async (req, res) => {
     return res.status(500).json({ success: false, message: "Terjadi kesalahan saat export" });
   }
 });
+// Hapus data responden (survey response saja, user tetap ada)
+app.delete("/api/admin/survey/:id", verifyAdmin, async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    if (isNaN(id)) return res.status(400).json({ success: false, message: "ID tidak valid" });
+    await prisma.surveyResponse.delete({ where: { id } });
+    return res.json({ success: true, message: "Data responden berhasil dihapus" });
+  } catch (error) {
+    console.error("ADMIN DELETE SURVEY ERROR:", error);
+    return res.status(500).json({ success: false, message: "Gagal menghapus data" });
+  }
+});
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
