@@ -16,6 +16,7 @@ function buildPgPoolConfig(rawUrl) {
   try {
     const parsed = new URL(connectionStr);
     parsed.searchParams.delete("sslmode");
+    parsed.searchParams.delete("channel_binding");
     const isLocal = ["localhost", "127.0.0.1", "::1"].includes(parsed.hostname);
 
     return {
