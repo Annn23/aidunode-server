@@ -14,8 +14,12 @@ model User {
   password             String
   resetToken           String?
   resetTokenExpiration DateTime?
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @default(now()) @updatedAt
   chatSessions         ChatSession[]
   surveyResponses      SurveyResponse[]
+
+  @@index([resetToken])
 }
 
 model ChatSession {
@@ -24,8 +28,10 @@ model ChatSession {
   title     String        @default("Percakapan baru")
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
-  user      User          @relation(fields: [userId], references: [id])
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   messages  ChatMessage[]
+
+  @@index([userId, updatedAt(sort: Desc)])
 }
 
 model ChatMessage {
@@ -35,15 +41,17 @@ model ChatMessage {
   content   String
   createdAt DateTime    @default(now())
   session   ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
 }
 
 model SurveyResponse {
   id        Int      @id @default(autoincrement())
-  userId    Int
+  userId    Int      @unique
   profile   Json?
   answers   Json
   createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id])
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Admin {
